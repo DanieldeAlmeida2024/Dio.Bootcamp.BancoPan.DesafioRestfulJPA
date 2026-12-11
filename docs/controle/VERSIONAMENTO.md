@@ -2,6 +2,11 @@
 
 # Histórico de documentos — Dio.Bootcamp.BancoPan.DesafioRestfulJPA
 
+## Datas de nascimento · 11/12/2026
+
+- A leitura JSON e o filtro de alunos compartilham a validação estrita de calendário. O formato público permanece `dd/MM/yyyy`.
+- O plano de testes 1.3.0 registra API-09 e API-10 com `MockMvc` e H2, incluindo datas impossíveis e um dia bissexto válido.
+
 Versão **1.0.0** · 11/11/2026 · código `b365a931a65b00519d0297ddf1d2581ad07b4dbd`.
 
 | Artefato | ID | Versão |
