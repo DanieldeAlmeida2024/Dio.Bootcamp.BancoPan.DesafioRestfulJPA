@@ -2,6 +2,11 @@
 
 # Histórico de documentos — Dio.Bootcamp.BancoPan.DesafioRestfulJPA
 
+## Runtime das ações do CI · 11/12/2026
+
+- Checkout 7.0.1 e setup-java 6.3.0 executam em Node.js 24. O job continua instalando Temurin 11 e rodando a suíte Maven com H2.
+- O cache Maven continua associado ao POM do módulo. As anotações do compilador Java permanecem habilitadas com `problem-matcher: true`.
+
 ## Datas de nascimento · 11/12/2026
 
 - A leitura JSON e o filtro de alunos compartilham a validação estrita de calendário. O formato público permanece `dd/MM/yyyy`.
