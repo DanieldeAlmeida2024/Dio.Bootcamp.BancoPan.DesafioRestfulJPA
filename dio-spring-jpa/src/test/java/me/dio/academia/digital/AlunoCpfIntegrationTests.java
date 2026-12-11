@@ -78,6 +78,14 @@ class AlunoCpfIntegrationTests {
     }
 
     @Test
+    void cadastroComDataImpossivelNaoEhPersistido() throws Exception {
+        mvc.perform(post("/alunos").contentType(MediaType.APPLICATION_JSON)
+                .content(alunoJson("529.982.247-25").replace("15/01/1999", "31/02/1999")))
+           .andExpect(status().isBadRequest());
+        assertFalse(alunos.existsByCpf("52998224725"));
+    }
+
+    @Test
     void servicoRejeitaCpfComDigitosVerificadoresInvalidosSemPassarPeloController() {
         AlunoForm form = new AlunoForm();
         form.setNome("Pessoa de Teste");

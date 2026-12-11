@@ -65,6 +65,34 @@ class AcademiaCrudIntegrationTests {
     }
 
     @Test
+    void dataImpossivelNaoFiltraNemAlteraAluno() throws Exception {
+        Aluno aluno = inserirAluno();
+        for (String data : new String[] {"31/04/2001", "29/02/2001", "01/01/0000"}) {
+            mvc.perform(get("/alunos").param("dataDeNascimento", data))
+               .andExpect(status().isBadRequest());
+            mvc.perform(put("/alunos/{id}", aluno.getId())
+                    .contentType(MediaType.APPLICATION_JSON)
+                    .content("{\"dataDeNascimento\":\"" + data + "\"}"))
+               .andExpect(status().isBadRequest());
+        }
+        assertEquals(LocalDate.of(2001, 4, 2),
+                alunos.findById(aluno.getId()).orElseThrow().getDataDeNascimento());
+    }
+
+    @Test
+    void diaBissextoValidoMantemFormatoNaEdicaoENaConsulta() throws Exception {
+        Aluno aluno = inserirAluno();
+        mvc.perform(put("/alunos/{id}", aluno.getId())
+                .contentType(MediaType.APPLICATION_JSON)
+                .content("{\"dataDeNascimento\":\"29/02/2000\"}"))
+           .andExpect(status().isOk())
+           .andExpect(jsonPath("$.dataDeNascimento").value("29/02/2000"));
+        mvc.perform(get("/alunos").param("dataDeNascimento", "29/02/2000"))
+           .andExpect(status().isOk())
+           .andExpect(jsonPath("$[0].id").value(aluno.getId()));
+    }
+
+    @Test
     void enderecoInexistenteNaoRetorna500EmConsulta() throws Exception {
         mvc.perform(get("/alunos/{id}", 999999L))
            .andExpect(status().isNotFound());
