@@ -31,6 +31,14 @@ public class AlunoServiceImpl implements IAlunoService {
     @Autowired
     private MatriculaRepository matriculaRepository;
 
+    private static String validarTexto(String valor, String campo) {
+        String texto = valor == null ? "" : valor.strip();
+        if (texto.length() < 3 || texto.length() > 50) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, campo + " inválido");
+        }
+        return texto;
+    }
+
     @Override
     public Aluno create(AlunoForm form) {
         if (form == null || form.getCpf() == null) {
@@ -45,9 +53,9 @@ public class AlunoServiceImpl implements IAlunoService {
             throw new ResponseStatusException(HttpStatus.CONFLICT, "CPF já cadastrado");
         }
         Aluno aluno = new Aluno();
-        aluno.setNome(form.getNome());
+        aluno.setNome(validarTexto(form.getNome(), "Nome"));
         aluno.setCpf(cpf);
-        aluno.setBairro(form.getBairro());
+        aluno.setBairro(validarTexto(form.getBairro(), "Bairro"));
         aluno.setDataDeNascimento(form.getDataDeNascimento());
         try {
             return repository.saveAndFlush(aluno);
@@ -122,18 +130,10 @@ public class AlunoServiceImpl implements IAlunoService {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Dados de atualização obrigatórios");
         }
         if (formUpdate.getNome() != null) {
-            String nome = formUpdate.getNome().trim();
-            if (nome.length() < 3 || nome.length() > 50) {
-                throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Nome inválido");
-            }
-            aluno.setNome(nome);
+            aluno.setNome(validarTexto(formUpdate.getNome(), "Nome"));
         }
         if (formUpdate.getBairro() != null) {
-            String bairro = formUpdate.getBairro().trim();
-            if (bairro.length() < 3 || bairro.length() > 50) {
-                throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Bairro inválido");
-            }
-            aluno.setBairro(bairro);
+            aluno.setBairro(validarTexto(formUpdate.getBairro(), "Bairro"));
         }
         if (formUpdate.getDataDeNascimento() != null) {
             if (!formUpdate.getDataDeNascimento().isBefore(LocalDate.now())) {

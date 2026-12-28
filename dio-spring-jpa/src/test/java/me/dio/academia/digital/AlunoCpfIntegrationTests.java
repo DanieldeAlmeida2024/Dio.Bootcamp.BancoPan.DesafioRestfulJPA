@@ -34,6 +34,17 @@ class AlunoCpfIntegrationTests {
     }
 
     @Test
+    void nomeEBairroDevemTerTresCaracteresAposRemoverEspacos() throws Exception {
+        String dados = alunoJson("52998224725");
+        for (String campo : new String[]{"Pessoa Exemplo", "Centro"}) {
+            mvc.perform(post("/alunos").contentType(MediaType.APPLICATION_JSON)
+                        .content(dados.replace(campo, "  A  ")))
+                    .andExpect(status().isBadRequest());
+        }
+        assertFalse(alunos.existsByCpf("52998224725"));
+    }
+
+    @Test
     void cpfComPontuacaoEhNormalizadoEOcultadoDoJson() throws Exception {
         mvc.perform(post("/alunos").contentType(MediaType.APPLICATION_JSON)
                     .content(alunoJson("529.982.247-25")))
