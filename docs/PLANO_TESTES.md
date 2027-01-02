@@ -1,6 +1,6 @@
 # Plano de testes — API Academia Digital
 
-Versão 1.3.0 · 11/12/2026
+Versão 1.3.1 · 02/01/2027
 
 ```bash
 mvn -B -ntp -f dio-spring-jpa/pom.xml test
@@ -22,6 +22,8 @@ O workflow `testes-jpa.yml` usa Java 11 e H2 do perfil `test`. A API usa datas n
 | API-08 | DELETE de aluno matriculado | 204, matrícula associada removida |
 | API-09 | Data impossível em cadastro, edição ou filtro de aluno | 400. Cadastro e edição deixam os registros intactos. |
 | API-10 | Edição e filtro com `29/02/2000` | 200, com o mesmo formato na resposta e o aluno correto no filtro |
+| API-11 | Acrescentar `.9` ou `.0` ao ID de um aluno existente em `POST /matriculas` | HTTP 400 e nenhuma matrícula para o aluno |
+| API-12 | Enviar uma avaliação com ID fracionário e repetir com ID inteiro, peso 72.5 e altura 1.75 | HTTP 400 sem gravação na primeira chamada e 201 com as medidas preservadas na segunda |
 | CPF-01 | POST com `529.982.247-25` | 201; H2 armazena `52998224725`; JSON sem CPF |
 | CPF-02 | POST novamente com `52998224725` | 409; um único registro |
 | CPF-03 | POST com `111.111.111-11` | 400 sem persistência |

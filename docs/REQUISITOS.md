@@ -1,6 +1,6 @@
 # Requisitos — Academia Digital
 
-Versão 1.2.0 · 14/11/2026
+Versão 1.2.1 · 02/01/2027
 
 ## Funcionais
 
@@ -13,6 +13,7 @@ Versão 1.2.0 · 14/11/2026
 - **RF07:** não serializar CPF nas respostas JSON de alunos.
 - **RF08:** validar dígitos verificadores de CPF antes de persistir; recusar CPF malformado com 400.
 - **RF09:** persistir CPF somente com 11 dígitos, detectar duplicatas com e sem pontuação e retornar 409. Restringir unicidade no banco para concorrência.
+- **RF10:** recusar com HTTP 400 o `alunoId` enviado como número decimal e preservar as matrículas e avaliações existentes.
 
 ## Não funcionais
 
