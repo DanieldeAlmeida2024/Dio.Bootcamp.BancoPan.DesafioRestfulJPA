@@ -1,5 +1,6 @@
 package me.dio.academia.digital.infra.jackson;
 
+import com.fasterxml.jackson.databind.DeserializationFeature;
 import com.fasterxml.jackson.databind.SerializationFeature;
 import me.dio.academia.digital.infra.jackson.deser.LocalDateDeserializer;
 import me.dio.academia.digital.infra.jackson.deser.LocalDateTimeDeserializer;
@@ -20,7 +21,8 @@ public class ObjectMapperConfig implements Jackson2ObjectMapperBuilderCustomizer
 	
 	@Override
 	public void customize(Jackson2ObjectMapperBuilder jacksonObjectMapperBuilder) {
-		jacksonObjectMapperBuilder.featuresToDisable(SerializationFeature.WRITE_DATES_AS_TIMESTAMPS)
+		jacksonObjectMapperBuilder.featuresToDisable(SerializationFeature.WRITE_DATES_AS_TIMESTAMPS,
+				DeserializationFeature.ACCEPT_FLOAT_AS_INT)
 				.serializerByType(LocalDate.class, new LocalDateSerializer())
 				.serializerByType(LocalDateTime.class, new LocalDateTimeSerializer())
 				.deserializerByType(LocalDate.class, new LocalDateDeserializer())

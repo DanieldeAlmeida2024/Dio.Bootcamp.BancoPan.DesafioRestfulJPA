@@ -1,6 +1,6 @@
 # Arquitetura — Academia Digital (Spring Data JPA)
 
-Versão 1.2.0 · 14/11/2026
+Versão 1.2.1 · 02/01/2027
 
 ## Organização real
 
@@ -10,6 +10,10 @@ Versão 1.2.0 · 14/11/2026
 - `service/impl/`: regras de existência e status HTTP, atualização de entidades gerenciadas, validação de medidas e prevenção de matrícula duplicada.
 - `repository/`: JPA para `Aluno`, `AvaliacaoFisica` e `Matricula` (relação 1:1).
 - `entity/form/`: entrada de criação e atualização parcial do aluno e edição completa de avaliação física.
+
+## Identificação do aluno
+
+O `ObjectMapperConfig` desativa `ACCEPT_FLOAT_AS_INT` no Jackson. Antes, o valor `7.9` chegava ao formulário como `7` e passava pela validação de ID positivo. A regra vale para campos inteiros lidos do JSON. Os campos `peso` e `altura` continuam sendo `double`.
 
 ## Integridade referencial
 

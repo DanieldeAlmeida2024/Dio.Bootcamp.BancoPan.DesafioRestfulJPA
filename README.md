@@ -7,6 +7,7 @@ Projeto de estudo baseado no laboratório **Conhecendo o Projeto Spring Data JPA
 - CRUD de alunos (`/alunos`) com edição parcial, pesquisa por data e consultas às avaliações.
 - Inclusão, listagem, consulta, atualização e exclusão de avaliações (`/avaliacoes`).
 - Matrícula única por aluno, consulta, filtro por bairro e exclusão (`/matriculas`).
+- Em `POST /matriculas` e `POST /avaliacoes`, envie `alunoId` como inteiro positivo. Tanto `7.9` quanto `7.0` recebem HTTP 400. Peso e altura aceitam casas decimais.
 - Remover uma matrícula **não remove o aluno**. CPF não é exposto nos JSON de resposta.
 - Erros 400, 404 e 409 para situações de entrada inválida, inexistência e duplicidade.
 - Datas de nascimento seguem `dd/MM/yyyy`. Cadastro, edição e filtro retornam HTTP 400 quando a data não existe no calendário.

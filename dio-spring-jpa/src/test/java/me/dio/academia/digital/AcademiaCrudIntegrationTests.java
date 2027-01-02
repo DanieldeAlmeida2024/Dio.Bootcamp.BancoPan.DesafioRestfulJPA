@@ -3,6 +3,7 @@ package me.dio.academia.digital;
 import me.dio.academia.digital.entity.Aluno;
 import me.dio.academia.digital.entity.Matricula;
 import me.dio.academia.digital.repository.AlunoRepository;
+import me.dio.academia.digital.repository.AvaliacaoFisicaRepository;
 import me.dio.academia.digital.repository.MatriculaRepository;
 
 import org.junit.jupiter.api.Test;
@@ -29,6 +30,7 @@ class AcademiaCrudIntegrationTests {
 
     @Autowired private MockMvc mvc;
     @Autowired private AlunoRepository alunos;
+    @Autowired private AvaliacaoFisicaRepository avaliacoes;
     @Autowired private MatriculaRepository matriculas;
 
     private Aluno inserirAluno() {
@@ -98,6 +100,38 @@ class AcademiaCrudIntegrationTests {
            .andExpect(status().isNotFound());
         mvc.perform(delete("/matriculas/{id}", 999999L))
            .andExpect(status().isNotFound());
+    }
+
+    @Test
+    void matriculaNaoTruncaIdFracionarioParaAlunoExistente() throws Exception {
+        Aluno aluno = inserirAluno();
+        for (String decimal : new String[] {".9", ".0"}) {
+            mvc.perform(post("/matriculas")
+                    .contentType(MediaType.APPLICATION_JSON)
+                    .content("{\"alunoId\":" + aluno.getId() + decimal + "}"))
+               .andExpect(status().isBadRequest());
+            assertFalse(matriculas.existsByAluno_Id(aluno.getId()));
+        }
+    }
+
+    @Test
+    void avaliacaoAceitaDecimaisNasMedidasMasNaoNoId() throws Exception {
+        Aluno aluno = inserirAluno();
+        long antes = avaliacoes.count();
+        String medidas = ",\"peso\":72.5,\"altura\":1.75}";
+        mvc.perform(post("/avaliacoes")
+                .contentType(MediaType.APPLICATION_JSON)
+                .content("{\"alunoId\":" + aluno.getId() + ".9" + medidas))
+           .andExpect(status().isBadRequest());
+        assertEquals(antes, avaliacoes.count());
+
+        mvc.perform(post("/avaliacoes")
+                .contentType(MediaType.APPLICATION_JSON)
+                .content("{\"alunoId\":" + aluno.getId() + medidas))
+           .andExpect(status().isCreated())
+           .andExpect(jsonPath("$.peso").value(72.5))
+           .andExpect(jsonPath("$.altura").value(1.75));
+        assertEquals(antes + 1, avaliacoes.count());
     }
 
     @Test

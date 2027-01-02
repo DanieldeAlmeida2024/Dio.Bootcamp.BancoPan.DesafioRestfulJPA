@@ -2,6 +2,11 @@
 
 # Histórico de documentos — Dio.Bootcamp.BancoPan.DesafioRestfulJPA
 
+## Identificação do aluno · 02/01/2027
+
+- O Jackson rejeita IDs decimais antes de chegar aos serviços de matrícula e avaliação física. A leitura de peso e altura mantém a precisão decimal.
+- Requisitos e arquitetura 1.2.1 registram a regra RF10. O plano 1.3.1 inclui os casos API-11 e API-12 com MockMvc e H2.
+
 ## Runtime das ações do CI · 11/12/2026
 
 - Checkout 7.0.1 e setup-java 6.3.0 executam em Node.js 24. O job continua instalando Temurin 11 e rodando a suíte Maven com H2.
